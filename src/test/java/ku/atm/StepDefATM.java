@@ -70,4 +70,14 @@ public class StepDefATM {
                      bank.getCustomer(id).getAccount().getBalance());
     }
 
+    @When("I deposit {float} to ATM")
+    public void i_deposit_to_ATM(float amount) throws NotEnoughBalanceException {
+        atm.deposit(amount);
+    }
+
+    @Then("my account balance is {float} after deposit")
+    public void my_account_balance_is(float balance) {
+        assertEquals(balance, atm.getBalance());
+    }
+
 }
